@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Faradars Downloader</title>
+<link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⬇</div>
+        <div class="brand-text">
+          <h1>Faradars Downloader</h1>
+          <p class="subtitle" id="summary">Loading…</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge" id="courseBadge" title=""></span>
+        <span class="badge badge-primary" id="globalBadge">720p</span>
+      </div>
+    </header>
+
+    <section class="control-bar">
+      <div class="control-group">
+        <label class="field">
+          <span class="field-label">Quality</span>
+          <select id="globalQuality">
+            <option value="720" selected>720p</option>
+            <option value="480">480p</option>
+          </select>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="selectAll" checked>
+          <span>Select all</span>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="retryEnabled" checked>
+          <span>Retry on failure</span>
+        </label>
+        <label class="field field-inline">
+          <span class="field-label">Max tries</span>
+          <input type="number" id="maxRetries" value="3" min="1" max="10">
+        </label>
+      </div>
+      <div class="control-group">
+        <button id="start" class="btn btn-primary">
+          <span class="btn-icon" aria-hidden="true">⬇</span> Download selected
+        </button>
+        <button id="stop" class="btn btn-danger" disabled>
+          <span class="btn-icon" aria-hidden="true">■</span> Stop after current
+        </button>
+      </div>
+    </section>
+
+    <section class="advanced-section">
+      <button class="advanced-toggle" id="advancedToggle" aria-expanded="false">
+        <span class="chevron" aria-hidden="true">▸</span>
+        Advanced &amp; Export
+      </button>
+      <div class="advanced-body" id="advancedBody" hidden>
+        <div class="advanced-grid">
+          <label class="field">
+            <span class="field-label">IDM path</span>
+            <input type="text" id="idmPath"
+                   value="C:\Program Files (x86)\Internet Download Manager\IDMan.exe">
+          </label>
+          <label class="field">
+            <span class="field-label">Base folder</span>
+            <input type="text" id="baseFolder"
+                   value="C:\Users\%USERNAME%\Downloads">
+          </label>
+        </div>
+        <div class="export-actions">
+          <button id="exportIdm" class="btn btn-outline">Export IDM .bat</button>
+          <button id="exportIndex" class="btn btn-outline">Export index.html</button>
+          <button id="exportJson" class="btn btn-outline">Export chapters.json</button>
+          <button id="importJson" class="btn btn-outline">Import chapters.json</button>
+        </div>
+        <p id="exportStatus" class="export-status"></p>
+      </div>
+    </section>
+
+
+    <div class="progress-strip" aria-hidden="false">
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <span class="progress-label" id="progressLabel">idle</span>
+    </div>
+
+    <main id="list" class="course-list"></main>
+
+    <!-- Old location of advanced menu -->
+
+  </div>
+
+  <dialog id="promptDialog" class="prompt-dialog">
+    <form method="dialog" class="prompt-form">
+      <h2 id="promptTitle">Confirm</h2>
+      <p id="promptMessage"></p>
+      <div class="prompt-actions" id="promptActions"></div>
+    </form>
+  </dialog>
+
+  <script src="manager.js"></script>
+</body>
+</html>

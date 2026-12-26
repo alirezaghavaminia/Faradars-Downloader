@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Faradars DL",
+  "version": "0.4",
+  "description": "Faradars course downloader",
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
+  "host_permissions": [
+    "https://faradars.org/*",
+    "https://vid.faradars.org/*",
+    "file:///*"
+  ],
+  "action": { "default_title": "Faradars DL" },
+  "background": { "service_worker": "background.js" }
+}
